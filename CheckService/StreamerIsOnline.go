@@ -31,7 +31,7 @@ func StreamerIsOnline(token string, streamerId int) bool {
 	url = url + "activation-service/active-streamer/" + strconv.Itoa(streamerId)
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("ответ пустой: %s", err)
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Add("Authorization", bearer)
@@ -43,6 +43,7 @@ func StreamerIsOnline(token string, streamerId int) bool {
 	defer resp.Body.Close()
 	bodyBytes, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
+		log.Fatal("ответ пустой2: %s", err)
 		log.Fatal(err)
 	}
 	var response OnlineResponse
@@ -53,6 +54,7 @@ func StreamerIsOnline(token string, streamerId int) bool {
 	fmt.Println(bodyString)
 
 	if errToken != nil {
+		log.Fatal("ответ пустой2: %s", errToken)
 		log.Fatal(errToken)
 	}
 	return response.Result

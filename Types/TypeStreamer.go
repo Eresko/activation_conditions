@@ -50,5 +50,6 @@ type ConditionResult struct {
 	Type            string
 	StreamerName    string
 	Passed          bool
+	PassedFrequency bool
 	Condition       Condition
 }

@@ -46,6 +46,7 @@ func GetElementActivation(token string) []Types.StreamerType {
 	dataStreamers := []byte(bodyString)
 	errToken := json.Unmarshal(dataStreamers, &streamerResponse)
 	if errToken != nil {
+		log.Fatal("ответ пустой2: %s", err)
 		log.Fatal(err)
 	}
 	fmt.Println("ON")
